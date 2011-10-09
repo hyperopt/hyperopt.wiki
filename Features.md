@@ -19,19 +19,20 @@ is random search, and it works by drawing samples from that grammar.
 
 If you have a function to optimize, hyperopt is meant to be used as follows:
 
-1. you create a Python file with a class that inherits from hyperopt.Bandit.
+1. you create a Python file with a class that inherits from `hyperopt.Bandit`.
 2. in that class, you place two things:
    * an attribute that describes the configuration grammar
    * a Python staticmethod that evaluates samples from that grammar
 3. run a mongod database process somewhere visible to the computers that will
    perform the search (compute nodes).
-4. run hyperopt's mongo-worker process on each compute node
-5. run one mongo-search process, telling it the location of your Bandit subclass
+4. run `hyperopt-mongo-worker` process on each compute node
+5. run one `hyperopt-mongo-search` process, telling it the location of your
+   `Bandit` subclass
    (the problem to solve) and the search algorithm to employ.
 
 The `hyperopt-mongo-search` process will insert jobs into the mongo database, and the
-mongo-worker processes will do those jobs and record the result in the database.
-The mongo-search process will monitor the database, and as results come in,
+`hyperopt-mongo-worker` processes will do those jobs and record the result in the database.
+`hyperopt-mongo-search` will monitor the database, and as results come in,
 it will schedule new jobs to optimize the function.
 
 This sequence of steps is explained in more detail in the
@@ -57,7 +58,7 @@ Features
  * Distributed parallel asynchronous function optimization
  * Python as the native environment for evaluating functions
  * JSON for specifying configurations and storing results
- * MongoDB for persistent storage and inter-process communication
+ * [MongoDB](www.mongodb.org) for persistent storage and inter-process communication
  * a serial-mode search program that does not require mongo
  * standard plotting scripts for visualizing experiment progress
  * sample machine learning algorithms to optimize
