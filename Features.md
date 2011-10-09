@@ -36,7 +36,7 @@ The `hyperopt-mongo-search` process will insert jobs into the mongo database, an
 it will schedule new jobs to optimize the function.
 
 This sequence of steps is explained in more detail in the
-[tutorial](wiki/Tutorial).
+[tutorial](Tutorial).
 
 
 Using hyperopt to test optimization algorithms
@@ -50,7 +50,7 @@ These implementations can be used to evaluate new hyper-parameter optimization
 algorithms.
 
 To learn more about how to add an optimization algorithm to hyperopt,
-see [code architecture](wiki/Architecture).
+see [code architecture](Design).
 
 Features
 ========
