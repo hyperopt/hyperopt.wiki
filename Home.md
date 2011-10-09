@@ -6,5 +6,5 @@ optimization.
 * [Tutorial](tutorial.html) 
 * [Design Documentation](design.html) 
 * [Related projects](related.html) 
-* [Cite this work](citation.html) 
+* [Cite this work](Cite) 
  
