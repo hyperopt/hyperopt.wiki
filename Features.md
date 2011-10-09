@@ -6,8 +6,9 @@ Hyperopt is software for optimizing the configuration of long-running
 non-differentiable functions (e.g. 10 min to 24 hours).
 
 It is meant to be used in one of two ways:
- * as a tool for optimizing functions
- * as a platform for studying algorithms for hyper-parameter optimization
+
+* as a *tool* for optimizing functions
+* as a *platform* for studying algorithms for hyper-parameter optimization
 
 Using hyperopt to optimize a function
 -------------------------------------
@@ -28,7 +29,7 @@ If you have a function to optimize, hyperopt is meant to be used as follows:
 5. run one mongo-search process, telling it the location of your Bandit subclass
    (the problem to solve) and the search algorithm to employ.
 
-The mongo-search process will insert jobs into the mongo database, and the
+The `hyperopt-mongo-search` process will insert jobs into the mongo database, and the
 mongo-worker processes will do those jobs and record the result in the database.
 The mongo-search process will monitor the database, and as results come in,
 it will schedule new jobs to optimize the function.
