@@ -58,7 +58,7 @@ Features
  * Distributed parallel asynchronous function optimization
  * Python as the native environment for evaluating functions
  * JSON for specifying configurations and storing results
- * [MongoDB](www.mongodb.org) for persistent storage and inter-process communication
+ * [MongoDB](http://www.mongodb.org) for persistent storage and inter-process communication
  * a serial-mode search program that does not require mongo
  * standard plotting scripts for visualizing experiment progress
  * sample machine learning algorithms to optimize
