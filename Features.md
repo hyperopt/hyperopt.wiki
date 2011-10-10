@@ -20,7 +20,8 @@ over configurations. That language is generic, so that the optimization
 algorithms
 can operate on a range of configuration problems.
 
-To optimize a function, `hyperopt` is meant to be used as follows:
+To get a rough idea of how to optimize a function with `hyperopt`, you can
+think of the process as follows:
 
 1. you create a Python file with a class that inherits from `hyperopt.Bandit`.
 2. in that class, you place two things:
