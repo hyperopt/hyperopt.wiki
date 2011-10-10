@@ -1,23 +1,27 @@
 
-What hyperopt does
-==================
+What `hyperopt` does
+====================
 
 Hyperopt is software for optimizing the configuration of long-running
 non-differentiable functions (e.g. 10 min to 24 hours).
 
-It is meant to be used in one of two ways:
+Some of the optimization algorithms in `hyperopt` can deal with noisy functions,
+(also known as contextual bandits).
+
+Hyperopt is meant to be used in one of two ways:
 
 * as a *tool* for optimizing functions
 * as a *platform* for studying algorithms for hyper-parameter optimization
 
-Using hyperopt to optimize a function
--------------------------------------
+Using `hyperopt` to optimize a function
+---------------------------------------
 
 The library provides a simple language for expressing probabilistic grammars
-over configurations.  The simplest optimization algorithm in hyperopt
-is random search, and it works by drawing samples from that grammar.
+over configurations. That language is generic, so that the optimization
+algorithms
+can operate on a range of configuration problems.
 
-If you have a function to optimize, hyperopt is meant to be used as follows:
+If you have a function to optimize, `hyperopt` is meant to be used as follows:
 
 1. you create a Python file with a class that inherits from `hyperopt.Bandit`.
 2. in that class, you place two things:
@@ -39,17 +43,17 @@ This sequence of steps is explained in more detail in the
 [tutorial](Tutorial).
 
 
-Using hyperopt to test optimization algorithms
-----------------------------------------------
+Using `hyperopt` to test optimization algorithms
+------------------------------------------------
 
-The hyperopt library provides a number of implementations of machine
+The `hyperopt` library provides a number of implementations of machine
 learning algorithms.
-These algorithms expose numerous hyper-parameters using the standard  hyperopt
+These algorithms expose numerous hyper-parameters using the standard  `hyperopt`
 configuration grammar.
 These implementations can be used to evaluate new hyper-parameter optimization
 algorithms.
 
-To learn more about how to add an optimization algorithm to hyperopt,
+To learn more about how to add an optimization algorithm to `hyperopt`,
 see [code architecture](Design).
 
 Features
