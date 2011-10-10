@@ -23,14 +23,14 @@ can operate on a range of configuration problems.
 To get a rough idea of how to optimize a function with `hyperopt`, you can
 think of the process as follows:
 
-1. you create a Python file with a class that inherits from `hyperopt.Bandit`.
-2. in that class, you place two things:
+1. Create a Python file with a class that inherits from `hyperopt.Bandit`.
+2. Place two things in that class:
    * an attribute that describes the configuration grammar
    * a Python staticmethod that evaluates samples from that grammar
-3. run a mongod database process somewhere visible to the computers (compute nodes) that will
+3. Run a mongod database process somewhere visible to the computers (compute nodes) that will
    perform the search.
-4. run `hyperopt-mongo-worker` process on each compute node
-5. run one `hyperopt-mongo-search` process, telling it the location of your
+4. Run `hyperopt-mongo-worker` process on each compute node
+5. Run one `hyperopt-mongo-search` process, telling it the location of your
    `Bandit` subclass
    (the problem to solve) and the search algorithm to employ.
 
