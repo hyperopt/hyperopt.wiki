@@ -58,8 +58,8 @@ For the tutorial we'll work with this example:
 
 The next few paragraphs will walk through this code.
 
-Bandit walk-thru: `ht_dist2`
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+### Bandit walk-thru: `ht_dist2`
 
 The first interesting line is the `ht_dist2` import:
 
@@ -74,8 +74,8 @@ The symbols here are for defining the configuration grammar.
     the given key-value pairs. The keys must be strings, the values can be
     JSON-encodable constants or other ht_dist2 random constructions.
 
-Bandit walk-thru: `AvsB.__init__`
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+### Bandit walk-thru: `AvsB.__init__`
 
 The purpose of the Bandit.__init__ method is to install the template, which
 describes the configuration space over which the optimization algorithm might
@@ -108,8 +108,7 @@ The dictionaries can be nested - an rSON2 random dictionary constructor can
 include values defined as other rSON2 constructions, which may include one_of
 and so on.
 
-Bandit walk-thru: AvsB.evaluate
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+### Bandit walk-thru: AvsB.evaluate
 
     @classmethod
     def evaluate(cls, argd, ctrl):
@@ -152,8 +151,7 @@ optimization algorithms to request more precise status information and exercise
 more fine-grained control over jobs.
 
 
-Bandit walk-thru: optional things you didn't see
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+### Bandit walk-thru: optional things you didn't see
 
 There are also some optional things a `Bandit` subclass can define:
 
