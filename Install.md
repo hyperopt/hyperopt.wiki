@@ -1,11 +1,10 @@
-
 Dependencies
 ============
 
  * Python
  * NumPy
  * Matplotlib
- * MongoDB
- * Theano
- * MonteTheano
- * scikit-data
+ * [MongoDB](http://www.mongodb.org)
+ * [Theano](https://github.com/Theano/Theano)
+ * [MonteTheano](https://github.com/jaberg/MonteTheano)
+ * [scikit-data](http://github.com/jaberg/scikit-data) (a requirement for some Bandits, not for optimization algos)
