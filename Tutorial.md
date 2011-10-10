@@ -1,4 +1,3 @@
-
 `hyperopt` User Tutorial 
 ========================
 
@@ -59,7 +58,7 @@ For the tutorial we'll work with this example:
 The next few paragraphs will walk through this code.
 
 
-### Bandit walk-thru: `ht_dist2`
+### Bandit walk-thru: the ht_dist2 import
 
 The first interesting line is the `ht_dist2` import:
 
@@ -75,7 +74,7 @@ The symbols here are for defining the configuration grammar.
     JSON-encodable constants or other ht_dist2 random constructions.
 
 
-### Bandit walk-thru: `AvsB.__init__`
+### Bandit walk-thru: specifying a template with __init__()
 
 The purpose of the Bandit.__init__ method is to install the template, which
 describes the configuration space over which the optimization algorithm might
@@ -108,7 +107,7 @@ The dictionaries can be nested - an rSON2 random dictionary constructor can
 include values defined as other rSON2 constructions, which may include one_of
 and so on.
 
-### Bandit walk-thru: AvsB.evaluate
+### Bandit walk-thru: Evaluating a configuration
 
     @classmethod
     def evaluate(cls, argd, ctrl):
@@ -160,7 +159,7 @@ In distributed settings, machines are rebooted from time to time, and jobs
 crash; checkpointing every few minutes makes it possible to detect when a
 process disappears without warning.
 
-### Bandit walk-thru: optional things you didn't see
+### Bandit walk-thru: optional things omitted from the example
 
 There are also some optional things a `Bandit` subclass can define:
 
