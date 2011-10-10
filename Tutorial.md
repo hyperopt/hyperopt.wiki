@@ -32,9 +32,9 @@ For the tutorial we'll work with this example:
     import hyperopt
     from hyperopt.ht_dist2 import one_of, normal, rSON2
 
-    class Distractor(hyperopt.Bandit):
+    class AvsB(hyperopt.Bandit):
         def __init__(self):
-            Base.__init__(self,
+            hyperopt.Bandit.__init__(self,
                 template=one_of(
                     rSON2(
                         'arm', 'A',
@@ -57,19 +57,114 @@ For the tutorial we'll work with this example:
             return rval
 
 The next few paragraphs will walk through this code.
+
+Bandit walk-thru: `ht_dist2`
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 The first interesting line is the `ht_dist2` import:
 
 `from hyperopt.ht_dist2 import one_of, normal, rSON2`
 
-asdf
+The symbols here are for defining the configuration grammar.
+
+* `one_of(a, b, c, ...)` - stochastically chooses one of the arguments (all
+    arguments equally probable).
+* `normal` - stochastically choose a scalar from the given Gaussian
+* `rSON2(key0, val0, key1, val1, ...)` - construct an ordered dictionary with
+    the given key-value pairs. The keys must be strings, the values can be
+    JSON-encodable constants or other ht_dist2 random constructions.
+
+Bandit walk-thru: `AvsB.__init__`
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The purpose of the Bandit.__init__ method is to install the template, which
+describes the configuration space over which the optimization algorithm might
+search.
+It also serves to identify the sampling distribution used by random search.
+
+    template=one_of(
+        rSON2(
+            'arm', 'A',
+            'x', normal(mu=5, sigma=1)),
+        rSON2(
+            'arm', 'B',
+            'y', lognormal(mu=2, sigma=2)
+            )))
+
+In this code we've defined a configuration that is one of two things: either a
+dictionary with ['arm'] == 'A' or a dictionary with ['arm'] == 'B'. In the first
+case (arm A) there's an 'x' dictionary element that is normally-distributed
+about 5 with standard deviation 1.  In the second case (arm B) there is no 'x',
+but there is a 'y' that is lognormally distributed with mean 3 and std. dev. 2
+in the exponential domain.
+
+Draws from this distribution might look like
+`{'arm': 'A', 'x': 4.2}`
+or
+`{'arm': 'B', 'y': 2.6}`.
+They will have keys 'arm', and either 'x' or 'y'.
+
+The dictionaries can be nested - an rSON2 random dictionary constructor can
+include values defined as other rSON2 constructions, which may include one_of
+and so on.
+
+Bandit walk-thru: AvsB.evaluate
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    @classmethod
+    def evaluate(cls, argd, ctrl):
+        rval = {'start_time': time.time()}
+        if argd['arm'] == 'A':
+            rval['loss'] = max(0, argd['x'])
+        else:
+            rval['loss'] = max(1, argd['y'])
+        rval['end_time'] = time.time()
+        rval['status'] = 'ok'
+        ctrl.info('done')
+        return rval
+
+First, you'll notice that the evaluate function is not a normal instance method.
+This is done to facilitate distributed programming - there is no self argument
+to evaluate, and you should be able to implement the evaluate method without
+access to a self pointer. It is possible to use a normal method
+(instancemethod) but not strictly necessary.
+
+The argd parameter contains a configuration sampled from the `template`
+configuration grammar.
+
+The ctrl parameter is an object that supports communication with the
+results database and through that, the optimization algorithm.
+
+The function returns a dictionary (`rval`) which must be JSON-encodable.
+The dictionary can contain anything, but there are some conventions:
+
+* 'loss' - the 'loss' should store the scalar of the function to minimize
+* 'status' - the 'status' should be 'ok' in normal, successful conditions.
+
+If this function exits via an exception, the 'status' flag will be set by the
+caller to 'fail'.  The status flag is 'new' between the time the function starts
+and the time that evaluate starts.
+The status flag is 'running' during the execution of evaluate().
+
+The status flag is used by optimization algorithms to decide how the other
+result fields of a job should be interpretted.  It's possible for particular
+optimization algorithms to request more precise status information and exercise
+more fine-grained control over jobs.
+
+
+Bandit walk-thru: optional things you didn't see
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 There are also some optional things a `Bandit` subclass can define:
 
-1. `loss(result)` - an optional method for interpreting the result of evaluate() as a scalar
-    By default this function returns the `result['loss']` where result came from
-    `evaluate(...)`
-2. `status(result)` - an optional method for interpreting the result of
+* `loss(result)` - an optional method for interpreting the result of evaluate() as a scalar
+    By default this function returns the result['loss'] where result came from
+    evaluate(...).
+* `status(result)` - an optional method for interpreting the result of
     evaluate() as a status string.
-    By default this function returns the `result['status']` where result came from
-    `evaluate(...)`
-3. `dryryn_argd()` - a specific configuration value to be used for testing this Bandit
+    By default this function returns the result['status'] where result came from
+    evaluate(...).
+* `dryryn_argd()` - a specific configuration value to be used for testing this Bandit
+
+The docstrings of these methods in hyperopt.base.Bandit explains each in more
+technical detail.
