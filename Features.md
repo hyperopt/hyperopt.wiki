@@ -37,7 +37,7 @@ think of the process as follows:
 The `hyperopt-mongo-search` process will insert jobs into the mongo database, and the
 `hyperopt-mongo-worker` processes will do those jobs and record the result in the database.
 `hyperopt-mongo-search` will monitor the database, and as results come in,
-it will schedule new jobs to optimize the function.
+it will schedule new jobs which explore the configuration space and optimize the function.
 
 This sequence of steps is explained in more detail in the
 [tutorial](Tutorial).
