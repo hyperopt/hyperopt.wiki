@@ -150,6 +150,15 @@ result fields of a job should be interpretted.  It's possible for particular
 optimization algorithms to request more precise status information and exercise
 more fine-grained control over jobs.
 
+The control object (ctrl) has logging methods (debug, info, warn, error) and a
+`checkpoint` method. The checkpoint method can optionally accept a results
+dictionary (e.g. `rval`). Calling checkpoint will do different things depending
+on how evaluate was called (e.g. with a mongo backend, in serial test mode) but
+its purpose is (a) to update the results database with a partial result, and
+(b) to inform the optimizer and experimenter that the job is still running.
+In distributed settings, machines are rebooted from time to time, and jobs
+crash; checkpointing every few minutes makes it possible to detect when a
+process disappears without warning.
 
 ### Bandit walk-thru: optional things you didn't see
 
