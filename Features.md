@@ -26,8 +26,8 @@ To optimize a function, `hyperopt` is meant to be used as follows:
 2. in that class, you place two things:
    * an attribute that describes the configuration grammar
    * a Python staticmethod that evaluates samples from that grammar
-3. run a mongod database process somewhere visible to the computers that will
-   perform the search (compute nodes).
+3. run a mongod database process somewhere visible to the computers (compute nodes) that will
+   perform the search.
 4. run `hyperopt-mongo-worker` process on each compute node
 5. run one `hyperopt-mongo-search` process, telling it the location of your
    `Bandit` subclass
