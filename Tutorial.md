@@ -195,38 +195,162 @@ entire optimization in a single process and it will be reasonably quick. We can
 launch this sort of search easily from the command-line. To evaluate this
 function with random search, type:
 
-    hyperopt-search ab.AvsB hyperopt.bandit_algos.Random
+    $ hyperopt-search ab.AvsB hyperopt.bandit_algos.Random
 
-To evaluate this function with an adaptive search, type:
+The second positional argument is the full Python symbol name of the
+optimization algorithm.  So for another example, to evaluate this function with an adaptive search, type:
 
-    hyperopt-search ab.AvsB hyperopt.bandit_algos.AdaptiveParzenGM
+    $ hyperopt-search ab.AvsB hyperopt.bandit_algos.AdaptiveParzenGM
 
-This command assumes that you wrote the tutorial code above (that defined AvsB)
+These commands assume that you wrote the tutorial code above (that defined AvsB)
 in a file called "ab.py" that resides either in the Python search path
 (PYTHONPATH) or in the current working directory.
 
 The "hyperopt-search" command is in the "bin/" subdirectory of the hyperopt
-github repo, so do what you have to do to run it.
+github repo.
 
-Try it out
-Later steps of the tutorial  will assume that this code has been written to
-a file called "ab.py" that resides in the python search path (PYTHONPATH).
-Putting it in the current working directory is usually sufficient.
+Stop the program by typing CTRL-C when you've run out of patience.
+It will save its state to a file called "experiment.pkl" or whatever file you
+specify with the "--save" option.
+
+When you start the program, by default it will resume whatever experiment was
+saved in the "experiment.pkl" file (or whatever file is named by the --load
+option).
+
+N.B. : This can be confusing - if you run a search command it might not use the
+bandit and algorithm that you wrote, because it secretly loaded an old
+experiment.pkl file.  What's a better interface for this? (Issue #1)
 
 
 ### Plotting the search results
 
+XXX
+
 
 ### Analyzing search results with a custom program
 
+To analyze search results with a custom Python program, load the experiment
+history by unpickling the saved "experiment.pkl" file, which contains one object - a
+SerialExperiment instance.  It has a `.trials` attribute which is a list of
+configurations.  It also has a `.results` attribute which is a corresponding
+list of result dictionaries.  Together, the trials and results contain the
+history of the experiment.  There is also a `.bandit` attribute and a
+`.bandit_algo` attribute, which are instances of the classes named on the
+commandline.  Their internal attributes should be available for inspection as
+well, see their documentation for details.
 
 
 Testing search with a Parallel Mongo Experiment
 -----------------------------------------------
 
+To set up a parallel mongo search you have to do three steps:
+
+ 1. start a `mongod` instance
+ 1. start one or more `hyperopt-mongo-worker` processes
+ 1. start a `hyperopt-mongo-search` processes
+
+
+### Starting mongo
+
+For more information on how to start a mongod instance, see
+[mongodb](http://www.mongodb.org) documentation.  For now there are no special
+requirements on the setup of the database, except that passwords should not used.
+
+
+### Starting worker processes
+
+If mongodb was setup on the localhost at the default port, then starting the
+mongo-worker process(es) is as easy as typing
+
+    $ hyperopt-mongo-worker
+
+To specify another host, port, or database you can use the more complete
+command:
+
+    $ hyperopt-mongo-worker --mongo=mongo://host:port/database
+
+The workers should print out status lines periodically about how there are no
+jobs to do, and they are going back to sleep for some number of seconds.  They
+poll the database when they are not evaluating a configuration.
+
+The hyperopt-mongo-worker command has options, which are described with the
+"--help" option:
+
+* "--help" - show help and exit
+* "--mongo" - set which database to use
+* "--poll-interval" - how often should the process poll the db
+* "--workdir" - directory for worker processes to use
+* "--max-jobs" - exit after evaluating this many configurations (default inf)
+* "--max-consecutive-failures" - exit after this many evaluations raise exception
+
+
+### Starting the search process
+
+To initiate a search, run the mongo version of hyperopt-search:
+
+    $ hyperopt-mongo-search ab.AvsB hyperopt.bandit_algos.AdaptiveParzenGM
+
+This command will connect to the default mongo process (mongo://localhost:21017/hyperopt) and poll.
+Whenever there are no unstarted jobs, it will present the current experiment
+state to the given optimization algorithm, ask for a single new configuration
+and insert it into the database.
+
+The hyperopt-mongo-search command has options, which are described with the
+"--help" option:
+
+* "--help" - show help and exit
+* "--mongo" - set which database to use
+* "--clear-existing" - restart the search for the named bandit and algo
+* "--exp-key" - label the jobs of this search process with this key (defaults to bandit/algo)
+* "--poll-interval" - how often should the process poll the db
+* "--steps" - stop the search after this many jobs (default inf)
+* "--workdir" - default directory for worker processes to use
+
 
 ### Plotting the search results
 
+The result of a completed or ongoing experiment can be visualized by typing:
 
-### Analyzing search results with a custom program
+    $ hyperopt-mongo-show --bandit=ab.AvsB --algo=hyperopt.bandit_algos.AdaptiveParzenGM
+
+Use the names of the bandit and optimization algorithm that were passed to
+`hyperopt-mongo-search`, and this program will print the time vs. loss summary
+of the results in the database.
+
+
+### Analyzing search results with a custom program using MongoJobs
+
+The easiest way to access the state of a running or completed mongo experiment is to use the `hyperopt.mongoexp.MongoJobs` class.
+
+XXX: Python example of creating one and looking up the experiment state
+
+
+### Analyzing search results with a custom program using mongodb directly
+
+If you want to access the results in the mongodb directly, then you can find them using the following schema.
+Trials and results are stored in the mongo database in the following collections:
+
+* jobs - documents of a standard form used to store suggested trials and their
+  results.  These documents have keys:
+    * spec : configuration returned by `bandit_algo.suggest`
+    * exp\_key: an identifier of which driver suggested this trial
+    * cmd: a tuple (protocol, ...) identifying bandit.evaluate
+    * state: 0, 1, 2, 3 for job state (new, running, ok, fail)
+    * owner: None for new jobs, (hostname, pid) for started jobs
+    * book\_time: time a job was reserved
+    * refresh\_time: last time the process running the job checked in
+    * result: the subdocument returned by bandit.evaluate
+    * error: for jobs of state 3, a reason for failure.
+    * logs: a dict of sequences of strings received by ctrl object
+      * info: info messages
+      * warn: warning messages
+      * error: error messages
+
+* fs - a gridfs storage collection (used for pickling)
+
+* config - a collection with a single document, telling workers in what folder
+    to work. TODO: have a document per exp\_key instead.
+
+* drivers - documents describing drivers. These are used to prevent two drivers
+    from using the same exp_key simultaneously, and to attach saved states.
 
