@@ -25,7 +25,10 @@ and evaluate computes a *loss* associated with any given configuration.
 The optimization algorithms in hyperopt manipulate this configuration to
 minimize the loss.
 
-For the tutorial we'll work with this example: 
+For the tutorial we'll work with this example:
+
+
+..code-block:: python
 
     import time
     import hyperopt
@@ -62,7 +65,8 @@ Putting it in the current working directory is usually sufficient.
 The next few paragraphs will walk through this code.
 
 
-### Bandit walk-thru: the ht_dist2 import
+Bandit walk-thru: the ht_dist2 import
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The first interesting line is the `ht_dist2` import:
 
@@ -78,12 +82,15 @@ The symbols here are for defining the configuration grammar.
     JSON-encodable constants or other ht_dist2 random constructions.
 
 
-### Bandit walk-thru: specifying a template with __init__()
+Bandit walk-thru: specifying a template with __init__()
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The purpose of the Bandit.__init__ method is to install the template, which
 describes the configuration space over which the optimization algorithm might
 search.
 It also serves to identify the sampling distribution used by random search.
+
+.. code-block:: python
 
     template=one_of(
         rSON2(
@@ -111,7 +118,10 @@ The dictionaries can be nested - an rSON2 random dictionary constructor can
 include values defined as other rSON2 constructions, which may include one\_of
 and so on.
 
-### Bandit walk-thru: Evaluating a configuration
+Bandit walk-thru: Evaluating a configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
 
     @classmethod
     def evaluate(cls, argd, ctrl):
@@ -163,7 +173,8 @@ In distributed settings, machines are rebooted from time to time, and jobs
 crash; checkpointing every few minutes makes it possible to detect when a
 process disappears without warning.
 
-### Bandit walk-thru: optional things omitted from the example
+Bandit walk-thru: optional things omitted from the example
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 There are also some optional things a `Bandit` subclass can define:
 
@@ -211,21 +222,23 @@ a file called "ab.py" that resides in the python search path (PYTHONPATH).
 Putting it in the current working directory is usually sufficient.
 
 
-### Plotting the search results
+Plotting the search results
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
-### Analyzing search results with a custom program
+Analyzing search results with a custom program
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
 
 Testing search with a Parallel Mongo Experiment
 -----------------------------------------------
 
-### Starting the 
+
+Plotting the search results
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
-### Plotting the search results
-
-
-### Analyzing search results with a custom program
+Analyzing search results with a custom program
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
