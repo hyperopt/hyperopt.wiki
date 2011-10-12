@@ -1,4 +1,4 @@
-`hyperopt` User Tutorial 
+`hyperopt` User Tutorial
 ========================
 
 The tutorial will walk through:
@@ -55,6 +55,10 @@ For the tutorial we'll work with this example:
             ctrl.info('done')
             return rval
 
+Later steps of the tutorial  will assume that this code has been written to
+a file called "ab.py" that resides in the python search path (PYTHONPATH).
+Putting it in the current working directory is usually sufficient.
+
 The next few paragraphs will walk through this code.
 
 
@@ -104,7 +108,7 @@ or
 They will have keys 'arm', and either 'x' or 'y'.
 
 The dictionaries can be nested - an rSON2 random dictionary constructor can
-include values defined as other rSON2 constructions, which may include one_of
+include values defined as other rSON2 constructions, which may include one\_of
 and so on.
 
 ### Bandit walk-thru: Evaluating a configuration
@@ -174,3 +178,54 @@ There are also some optional things a `Bandit` subclass can define:
 
 The docstrings of these methods in hyperopt.base.Bandit explains each in more
 technical detail.
+
+
+Testing search with a SerialExperiment
+--------------------------------------
+
+Now that we have defined a Bandit, we can optimize it with one the built-in
+Bandit-solving algorithms (subclasses of `hyperopt.BanditAlgo`).
+
+For short-running evaluation functions such as the one in our example above,
+there is no need for multi-process or multi-host parallelism.  We can run the
+entire optimization in a single process and it will be reasonably quick. We can
+launch this sort of search easily from the command-line. To evaluate this
+function with random search, type:
+
+    hyperopt-search ab.AvsB hyperopt.bandit_algos.Random
+
+To evaluate this function with an adaptive search, type:
+
+    hyperopt-search ab.AvsB hyperopt.bandit_algos.AdaptiveParzenGM
+
+This command assumes that you wrote the tutorial code above (that defined AvsB)
+in a file called "ab.py" that resides either in the Python search path
+(PYTHONPATH) or in the current working directory.
+
+The "hyperopt-search" command is in the "bin/" subdirectory of the hyperopt
+github repo, so do what you have to do to run it.
+
+Try it out
+Later steps of the tutorial  will assume that this code has been written to
+a file called "ab.py" that resides in the python search path (PYTHONPATH).
+Putting it in the current working directory is usually sufficient.
+
+
+### Plotting the search results
+
+
+### Analyzing search results with a custom program
+
+
+
+Testing search with a Parallel Mongo Experiment
+-----------------------------------------------
+
+### Starting the 
+
+
+### Plotting the search results
+
+
+### Analyzing search results with a custom program
+
