@@ -1,3 +1,5 @@
+Notes from Graham Taylor, summer 2012.
+
 James, here are my notes on getting hyperopt to run. (Eric was a co-op using the package)
 
 Hyperopt setup notes
