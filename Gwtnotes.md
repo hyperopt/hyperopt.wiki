@@ -1,6 +1,4 @@
-James, here are my notes on getting hyperopt to run. I am not sure if
-you want to pass them to that guy asking about hyperopt?
-I have a bunch of references to 'Eric' who was the co-op using the package.
+James, here are my notes on getting hyperopt to run. (Eric was a co-op using the package)
 
 Hyperopt setup notes
 ================
