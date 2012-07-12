@@ -8,6 +8,7 @@ The tutorial will walk through:
 * optimizing that function in serial mode with SMBO search
 * optimizing that function in parallel using mongodb
 
+N.B: THESE INSTRUCTIONS ARE STALE - [notes from Graham Taylor's co-op student](./GWTnotes) may help in making this work with the current trunk.
 
 Defining an optimization problem
 --------------------------------
