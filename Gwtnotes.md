@@ -16,12 +16,12 @@ git submodule update --init
 
 The demo, ab.py also has to be significantly changed:
 
-  import time
-  import hyperopt
-  from pyll import scope
+    import time
+    import hyperopt
+    from pyll import scope
 
-  class AvsB(hyperopt.Bandit):
-    def __init__(self):
+    class AvsB(hyperopt.Bandit):
+      def __init__(self):
         hyperopt.Bandit.__init__(self,
             template=scope.one_of(
                 dict(arm='A',
@@ -32,8 +32,8 @@ The demo, ab.py also has to be significantly changed:
                      )
                 ))
 
-    @classmethod
-    def evaluate(cls, argd, ctrl):
+      @classmethod
+      def evaluate(cls, argd, ctrl):
         rval = {'start_time': time.time()}
         if argd['arm'] == 'A':
             rval['loss'] = max(0, argd['x'])
