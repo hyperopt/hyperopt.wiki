@@ -1,5 +1,5 @@
-`hyperopt` User Tutorial
-========================
+STALE OLD TUTORIAL - WILL DELETE SOON
+=====================================
 
 The tutorial will walk through:
 
