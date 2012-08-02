@@ -13,7 +13,7 @@ Hyperopt is meant to be used in one of two ways:
 * as a tool for optimizing functions
 * as a platform for studying algorithms for hyper-parameter optimization
 
-## Using `hyperopt` to optimize a function
+## Using hyperopt to optimize a function
 
 The library provides a simple language (pyll) for expressing probabilistic grammars
 over configurations. That language is generic, so that the optimization
