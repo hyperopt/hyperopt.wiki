@@ -17,26 +17,52 @@ Hyperopt is meant to be used in one of two ways:
 Using `hyperopt` to optimize a function
 ---------------------------------------
 
-The library provides a simple language for expressing probabilistic grammars
+The library provides a simple language (pyll) for expressing probabilistic grammars
 over configurations. That language is generic, so that the optimization
 algorithms
 can operate on a range of configuration problems.
 
-To get a rough idea of how to optimize a function with `hyperopt`, you can
-think of the process as follows:
+The one-slide version of how to use hyperopt:
 
-1. Create a Python file with a class that inherits from `hyperopt.Bandit`.
-2. Place two things in that class:
-   * an attribute that describes the configuration grammar
-   * a Python staticmethod that evaluates samples from that grammar
-3. Run a mongod database process somewhere visible to the computers (compute nodes) that will
-   perform the search.
-4. Run `hyperopt-mongo-worker` process on each compute node
-5. Run one `hyperopt-mongo-search` process, telling it the location of your
-   `Bandit` subclass
-   (the problem to solve) and the search algorithm to employ.
+   from hyperopt import fmin, tpe, hp
+   fmin(fn=lambda x, y: x ** 2 + y ** 2,
+        space=[
+            hp.uniform('a', -3, 3),
+            hp.normal('b', 1, 1)],
+        algo=tpe.suggest,
+        max_evals=100)
 
-The `hyperopt-mongo-search` process will insert jobs into the mongo database, and the
+This will optimize the function over the given space using the TPE algorithm (`tpe`).
+
+You use `hp.<...>` routines to construct a pyll program that defines the search space by showing
+how to draw random samples from that space. The optimization algorithms work by inspecting the pyll program
+and playing with the probability distributions you specified up front.
+
+Parallel Search
+---------------
+
+To run fmin in parallel using multiple computers use a `trials` object that supports asynchronous updates, such as MongoTrials. To use MongoTrials, you have to first start a mongo database
+
+   mongod --dbpath=. --port=12345 --nohttpinterface
+
+And then run an importable Python script containing
+
+   from hyperopt import fmin, tpe, hp
+   from hyperopt.mongoexp import MongoTrials
+   trials = MongoTrials('mongo://localhost:12345/dbname/jobs')
+   def fn(x, y):
+       return x ** 2 + y ** 2
+   fmin(fn,
+        space=[
+            hp.uniform('a', -3, 3),
+            hp.normal('b', 1, 1)],
+        algo=tpe.suggest,
+        trials=trials,
+        max_evals=100)
+
+This program will hang until you start up some *worker processes* that will evaluate the trial points.  At the shell, run `hyperopt-mongo-worker --mongo=localhost:12345/dbname` to start a worker process. It poll the mongo db for jobs, and insert the results. When jobs stop appearing in the db, it will quit shortly after.
+
+The process running `fmin` will insert jobs into a mongo database, and the
 `hyperopt-mongo-worker` processes will do those jobs and record the result in the database.
 `hyperopt-mongo-search` will monitor the database, and as results come in,
 it will schedule new jobs which explore the configuration space and optimize the function.
@@ -69,4 +95,3 @@ Features
  * standard plotting scripts for visualizing experiment progress
  * sample machine learning algorithms to optimize
  * several optimization strategies for high-dimensional (e.g. 10-D to 50-D) functions
-
