@@ -3,9 +3,11 @@ What `hyperopt` does
 
 Hyperopt is software for optimizing the configuration of long-running
 non-differentiable functions (e.g. 10 min to 24 hours).
+Personally, I use it to optimize the hyper-parameters of machine learning algorithms.
 
-Some of the optimization algorithms in `hyperopt` can deal with noisy functions,
-(also known as contextual bandits).
+Some of the optimization algorithms in `hyperopt` can deal with noisy functions
+(also known as contextual bandits) whose domains are not necessarily vector spaces, but might
+include discrete axes, bounds, and *conditional parameters* that often arise in algorithm configuration.
 
 Hyperopt is meant to be used in one of two ways:
 
