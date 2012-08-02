@@ -54,21 +54,26 @@ And then run an importable Python script containing
    trials = MongoTrials('mongo://localhost:12345/dbname/jobs')
    def fn(x, y):
        return x ** 2 + y ** 2
-   fmin(fn,
+   argmin = fmin(fn,
         space=[
             hp.uniform('a', -3, 3),
             hp.normal('b', 1, 1)],
         algo=tpe.suggest,
         trials=trials,
         max_evals=100)
+   print argmin
+   # -- the whole history of the optimization process is recorded in `trials`
 ```
 
-This program will hang until you start up some *worker processes* that will evaluate the trial points.  At the shell, run `hyperopt-mongo-worker --mongo=localhost:12345/dbname` to start a worker process. It poll the mongo db for jobs, and insert the results. When jobs stop appearing in the db, it will quit shortly after.
+This program will hang until you start up some *worker processes* that will evaluate the trial points.  At the shell, run 
 
-The process running `fmin` will insert jobs into a mongo database, and the
-`hyperopt-mongo-worker` processes will do those jobs and record the result in the database.
-`hyperopt-mongo-search` will monitor the database, and as results come in,
-it will schedule new jobs which explore the configuration space and optimize the function.
+```bash
+hyperopt-mongo-worker --mongo=localhost:12345/dbname
+``` 
+
+to start a worker process. It poll the mongo db for jobs, and insert the results. When jobs stop appearing in the db, it will quit shortly after.
+
+The process running `fmin` will insert jobs into a mongo database one at a time, as the previously-inserted ones are de-queued by worker process(es). When it has inserted `max_evals` points, it will stop and return the best point.
 
 This sequence of steps is explained in more detail in the
 [tutorial](Tutorial).
