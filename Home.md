@@ -1,9 +1,7 @@
 [Hyperopt](http://jaberg.github.com/hyperopt/): Distributed asynchronous algorithm configuration / hyperparameter
-optimization.
+optimization ([Home page](http://jaberg.github.com/hyperopt/), not this wiki home).
 
-[Home page](http://jaberg.github.com/hyperopt/) (not this wiki home).
-
-Fresh wiki pages:
+Documentation:
 * [FMin](wiki/FMin) - how to use the hyperopt.fmin function
 * [Parallelizing with MongoDB](wiki/Parallelizing-Evaluations-During-Search-via-MongoDB) - parallel search for long-running trial evaluations
 * [Installation](wiki/Install) - installing hyperopt
