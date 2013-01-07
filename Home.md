@@ -1,5 +1,5 @@
 [Hyperopt](http://jaberg.github.com/hyperopt/): Distributed asynchronous algorithm configuration / hyperparameter
-optimization ([Home page](http://jaberg.github.com/hyperopt/), not this wiki home).
+optimization ([home page](http://jaberg.github.com/hyperopt/), not this wiki home).
 
 Documentation:
 * [FMin](wiki/FMin) - how to use the hyperopt.fmin function
