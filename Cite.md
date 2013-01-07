@@ -1,6 +1,5 @@
-
 If you use this software for research, plase cite the following paper:
 
-Bergstra, J., Bardenet, R., Bengio, Y., Kegl, B. (2011)
-Algorithms for Hyper-paramter Optimization.
-To appear in Proc. of Neural Information Processing Systems 24.
+Bergstra, J., Yamins, D., Cox, D. D. (2013)
+Making a Science of Model Search: Hyperparameter Optimization in Hundreds of Dimensions for Vision Architectures.
+To appear in Proc. of the 30th International Conference on Machine Learning (ICML 2013).
