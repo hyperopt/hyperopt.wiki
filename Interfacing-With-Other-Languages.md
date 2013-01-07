@@ -38,7 +38,7 @@ This approach is perfectly compatible with MongoTrials.
 
 ## Communicating with MongoDB Directly
 
-Hannes Schultz (@temporaer) got hyperopt working with his MDBQ project, which is a standalone mongodb-based task queue:
+It is possible to interface more directly with the search process (when using MongoTrials) by communicating with MongoDB directly, just like `hyperopt-mongo-worker` does. It's beyond the scope of a tutorial to explain how to do this, but Hannes Schultz (@temporaer) got hyperopt working with his MDBQ project, which is a standalone mongodb-based task queue:
 
 https://github.com/temporaer/MDBQ/blob/master/src/example/hyperopt_client.cpp
 
