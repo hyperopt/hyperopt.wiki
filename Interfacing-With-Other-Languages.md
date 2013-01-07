@@ -1,6 +1,9 @@
 ## Two Interfacing Strategies
 
-There are basically two ways to interface hyperopt with other languages: you can write a Python wrapper around your cost function that is not written in Python, or you can replace the `hyperopt-mongo-worker` program and communicate with MongoDB directly using JSON.
+There are basically two ways to interface hyperopt with other languages: 
+
+1. you can write a Python wrapper around your cost function that is not written in Python, or 
+2. you can replace the `hyperopt-mongo-worker` program and communicate with MongoDB directly using JSON.
 
 ## Wrapping a call to non-Python code
 
