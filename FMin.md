@@ -183,10 +183,11 @@ time_module = pickle.loads(msg)
 
 The syntax is somewhat involved because the idea is that attachments are large strings,
 so when using MongoTrials, we do not want to download more than necessary.
-
 Strings can also be attached globally to the entire trials object via trials.attachments,
 which behaves like a string-to-string dictionary.
-(N.B. Currently, the trial-specific attachments to a Trials object are tossed into the same global trials attachment dictionary, but that may change in the future and it is not true of MongoTrials.)
+
+
+(*N.B.* Currently, the trial-specific attachments to a Trials object are tossed into the same global trials attachment dictionary, but that may change in the future and it is not true of MongoTrials.)
 
 
 
