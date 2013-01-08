@@ -97,7 +97,7 @@ The fmin function responds to some optional keys too:
   pairs so once your value is in the megabytes, you may *have* to make it an
   attachment.)
 * `loss_variance` - float - the uncertainty in a stochastic objective function
-* `true_loss` - floating-point value -
+* `true_loss` - float -
   When doing hyper-parameter optimization, if you store the generalization error of your model with this name, then you can sometimes get spiffier output from the built-in plotting routines.
 * `true_loss_variance` - float - the uncertainty in the generalization error
 
