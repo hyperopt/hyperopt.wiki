@@ -52,12 +52,12 @@ receives a valid point from the search space, and returns the floating-point
 
 
 ```python
-   from hyperopt import fmin, tpe, hp
-   best = fmin(fn=lambda x: x ** 2,
-        space=hp.uniform('x', -10, 10),
-        algo=tpe.suggest,
-        max_evals=100)
-   print best
+from hyperopt import fmin, tpe, hp
+best = fmin(fn=lambda x: x ** 2,
+    space=hp.uniform('x', -10, 10),
+    algo=tpe.suggest,
+    max_evals=100)
+print best
 ```
 
 This protocol has the advantage of being extremely readable and quick to
@@ -113,19 +113,19 @@ Writing the function above in dictionary-returning style, it
 would look like this:
 
 ```python
-    import pickle
-    import time
-    from hyperopt import fmin, tpe, hp, STATUS_OK
+import pickle
+import time
+from hyperopt import fmin, tpe, hp, STATUS_OK
 
-    def objective(x):
-        return {'loss': x ** 2, 'status': STATUS_OK }
+def objective(x):
+    return {'loss': x ** 2, 'status': STATUS_OK }
 
-    best = fmin(objective,
-        space=hp.uniform('x', -10, 10),
-        algo=tpe.suggest,
-        max_evals=100)
+best = fmin(objective,
+    space=hp.uniform('x', -10, 10),
+    algo=tpe.suggest,
+    max_evals=100)
 
-    print best
+print best
 ```
 
 ### 1.3 The Trials Object
@@ -135,39 +135,58 @@ let's modify the objective function to return some more things,
 and pass an explicit `trials` argument to `fmin`.
 
 ```python
-    import pickle
-    import time
-    from hyperopt import fmin, tpe, hp, STATUS_OK
+import pickle
+import time
+from hyperopt import fmin, tpe, hp, STATUS_OK, Trials
 
-    def objective(x):
-        return {
-            'loss': x ** 2,
-            'status': STATUS_OK,
-            # -- store other results like this
-            'eval_time': time.time(),
-            'other_stuff': {'type': None, 'value': [0, 1, 2],
-            # -- attachments are handled differently
-            'attachments':
-                {'time_module': pickle.dumps(time)}
-            },
+def objective(x):
+    return {
+        'loss': x ** 2,
+        'status': STATUS_OK,
+        # -- store other results like this
+        'eval_time': time.time(),
+        'other_stuff': {'type': None, 'value': [0, 1, 2]},
+        # -- attachments are handled differently
+        'attachments':
+            {'time_module': pickle.dumps(time.time)}
         }
-    trials = Trials()
-    best = fmin(objective,
-        space=hp.uniform('x', -10, 10),
-        algo=tpe.suggest,
-        max_evals=100,
-        trials=trials)
+trials = Trials()
+best = fmin(objective,
+    space=hp.uniform('x', -10, 10),
+    algo=tpe.suggest,
+    max_evals=100,
+    trials=trials)
 
-    print best
-    print trials.trials
+print best
 ```
 
 In this case the call to fmin proceeds as before, but by passing in a trials object directly,
 we can inspect all of the return values that were calculated during the experiment.
 
-XXX Trials
+So for example:
+* `trials.trials` - a list of dictionaries representing everything about the search
+* `trials.results` - a list of dictionaries returned by 'objective' during the search
+* `trials.losses()` - a list of losses (float for each 'ok' trial)
+* `trials.statuses()` - a list of status strings
 
-XXX attachments
+This trials object can be saved, passed on to the built-in plotting routines,
+or analyzed with your own custom code.
+
+The *attachments* are handled by a special mechanism that makes it possible to use the same code
+for both `Trials` and `MongoTrials`.
+
+You can retrieve a trial attachment like this, which retrieves the 'time_module' attachment of the 5th trial:
+```python
+msg = trials.trial_attachments(trials.trials[5])['time_module']
+time_module = pickle.loads(msg)
+```
+
+The syntax is somewhat involved because the idea is that attachments are large strings,
+so when using MongoTrials, we do not want to download more than necessary.
+
+Strings can also be attached globally to the entire trials object via trials.attachments,
+which behaves like a string-to-string dictionary.
+Currently, the trial-specific attachments are tossed into the same global trials attachment dictionary, but that may change in the future.
 
 
 
