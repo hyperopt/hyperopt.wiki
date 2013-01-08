@@ -13,17 +13,19 @@ The way to use hyperopt is to describe:
 
 This (most basic) tutorial will walk through how to write functions and search spaces,
 using the default `Trials` database, and the dummy `random` search algorithm.
+Section (1) is about the different calling conventions for communication between an objective function and hyperopt.
+Section (2) is about describing search spaces.
 
 Parallel search is possible when replacing the `Trials` database with
 a `MongoTrials` one;
 there is another wiki page on the subject of [using mongodb for parallel search](wiki/Parallelizing-Evaluations-During-Search-via-MongoDB).
 
-Choosing the search algorithm is basically as simple as passing `algo=hyperopt.tpe.suggest` instead of `algo=hyperopt.random.suggest`.
-The search algorithms are actually callable objects, and their constructors
+Choosing the search algorithm is as simple as passing `algo=hyperopt.tpe.suggest` instead of `algo=hyperopt.random.suggest`.
+The search algorithms are actually callable objects, whose constructors
 accept configuration arguments, but that's about all there is to say about the
-mechanics of choosing a search algorithm for `fmin`.
+mechanics of choosing a search algorithm.
 
-## Defining a function to minimize
+## 1. Defining a function to minimize
 
 Hyperopt provides a few levels of increasing flexibility / complexity when it comes to specifying an objective function to minimize.
 The questions to think about as a designer are
@@ -39,8 +41,7 @@ which we can describe with a *search space*:
 space = hp.uniform('x', -10, 10)
 ```
 
-Later in this document, we will see how to specify search spaces that are
-more complicated.
+Below, Section 2, covers how to specify search spaces that are more complicated.
 
 ### Simple functions that return scalars
 
