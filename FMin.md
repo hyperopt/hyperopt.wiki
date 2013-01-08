@@ -186,7 +186,7 @@ so when using MongoTrials, we do not want to download more than necessary.
 
 Strings can also be attached globally to the entire trials object via trials.attachments,
 which behaves like a string-to-string dictionary.
-Currently, the trial-specific attachments are tossed into the same global trials attachment dictionary, but that may change in the future.
+(N.B. Currently, the trial-specific attachments to a Trials object are tossed into the same global trials attachment dictionary, but that may change in the future and it is not true of MongoTrials.)
 
 
 
