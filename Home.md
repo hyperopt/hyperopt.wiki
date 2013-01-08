@@ -7,4 +7,3 @@ Documentation:
 * [Interfacing with Other Languages](wiki/Interfacing-With-Other-Languages) - for optimizing objectives implemented in C, Matlab, etc.
 * [Related projects](wiki/RelatedWork) - supporting, related, and alternative projects
 * [Citing hyperopt](wiki/Cite)  - how to cite in publications
- 
