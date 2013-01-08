@@ -191,15 +191,23 @@ which behaves like a string-to-string dictionary.
 
 
 
-### Functions that require IPC and runtime logging
+### 1.4 The Ctrl Object for Realtime Communication with MongoDB
 
-For full control (WRITEME)
+Basically, it is possible to give your objective function a handle to the mongodb used by a parallel experiment. This mechanism makes it possible to update the database with partial results, and to communicate with other concurrent processes that are evaluating different points.
+Your objective function can even add new jobs, just like the search algorithms.
 
-* Use the `fmin_pass_expr_memo_ctrl` decorator
+The basic technique involves:
+
+* Using the `fmin_pass_expr_memo_ctrl` decorator
 * call `pyll.rec_eval` in your own function to build the search space point
   from `expr` and `memo`.
 * use `ctrl`, an instance of `hyperopt.Ctrl` to communicate with the live
   trials object.
+
+It's normal if this doesn't make a lot of sense to you after this short tutorial,
+but it gives you some terms to grep for in the hyperopt source, the unit test,
+and example projects, such as [hyperopt-convnet](https://github.com/jaberg/hyperopt-convnet).
+Email me or file a github issue if you'd like some help getting up to speed with this part of the code.
 
 
 ## 2. Defining a Search Space
