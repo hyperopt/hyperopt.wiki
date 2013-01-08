@@ -25,7 +25,7 @@ The search algorithms are actually callable objects, whose constructors
 accept configuration arguments, but that's about all there is to say about the
 mechanics of choosing a search algorithm.
 
-## 1. Defining a function to minimize
+## 1. Defining a Function to Minimize
 
 Hyperopt provides a few levels of increasing flexibility / complexity when it comes to specifying an objective function to minimize.
 The questions to think about as a designer are
@@ -133,7 +133,7 @@ For full control (WRITEME)
   trials object.
 
 
-## Defining a search space
+## 2. Defining a Search Space
 
 WRITEME
 
