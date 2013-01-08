@@ -1,4 +1,6 @@
-# MongoDB
+Installation notes for hyperopt.
+
+### MongoDB
 
 Hyperopt requires [mongodb](http://www.mongodb.org) (sometimes "mongo" for short) to perform parallel search. As far as I know, hyperopt is compatible with all versions in the 2.x.x series, which is the current one ([download the latest version here](http://www.mongodb.org/downloads)). It might even be compatible with all versions ever of mongodb, I don't know of any particular version requirements on mongo.
 
