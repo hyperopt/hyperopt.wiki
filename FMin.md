@@ -43,7 +43,7 @@ space = hp.uniform('x', -10, 10)
 
 Below, Section 2, covers how to specify search spaces that are more complicated.
 
-### Simple functions that return scalars
+### 1.1 The Simplest Case
 
 The simplest protocol for communication between hyperopt's optimization
 algorithms and your objective function, is that your objective function
@@ -60,34 +60,34 @@ receives a valid point from the search space, and returns the floating-point
 ```
 
 This protocol has the advantage of being extremely readable and quick to
-type.
-One disadvantage of this protocol is that you cannot attach extra information
-about each function evaluation.
-In more involved objective functions, you might compute some other statistics
-and diagnostics that you would like to save alongside the loss value for
-analysis.
+type. As you can see, it's nearly a one-liner.
+The disadvantages of this protocol are
+(1) that this kind of function cannot return extra information about each evaluation into the trials database,
+and
+(2) that this kind of function cannot interact with the search algorithm or other concurrent function evaluations.
+You will see in the next examples why you might want to do these things.
 
-if your objective function is more
-involved, and computes some diagnostic information that you would like to save
-alongside the cost
 
-### Functions that return dictionaries.
+### 1.2 Attaching Extra Information via the Trials Object
 
-In some cases, you may well want to attach auxiliary information about what happened while your function evaluated a given point.
-In other cases, you may *need* to attach auxiliary information so that it can
-be retrieved by the optimization algorithm, or by other worker processes
-evaluating other points.
-In such cases, you can write your function to return a dictionary instead of a
-float.
+If your objective function is complicated and takes a long time to run, you will almost certainly want to save more statistics
+and diagnostic information than just the one floating-point loss that comes out at the end.
+For such cases, the fmin function is written to handle dictionary return values.
+The idea is that your loss function can return a nested dictionary with all the statistics and diagnostics you want.
+The reality is a little less flexible than that though: when using mongodb for example,
+the dictionary must be a valid JSON document.
+Still, there is lots of flexibility to store domain specific auxiliary results.
 
-There are a few mandatory keys to that dictionary:
+When the objective function returns a dictionary, the fmin function looks for some special key-value pairs
+in the return value, which it passes along to the optimization algorithm.
+There are two mandatory key-value pairs:
 * 'status' - one of the keys from `hyperopt.STATUS_STRINGS`, such as 'ok' for
   successful completion, and 'fail' in cases where the function turned out to
   be undefined.
 * 'loss' - the float-valued function value that you are trying to minimize, if
   the status is 'ok' then this has to be present.
 
-There are some special optional keys too:
+The fmin function responds to some optional keys too:
 
 * 'attachments' -  a dictionary of key-value pairs whose keys are short
   strings (like filenames) and whose values are potentially long strings (like
@@ -120,6 +120,7 @@ would look like this:
    fmin(fn, space=[hp.uniform('a', -3, 3), hp.normal('b', 1, 1)],
         algo=tpe.suggest, max_evals=100)
 ```
+
 
 
 ### Functions that require IPC and runtime logging
