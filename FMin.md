@@ -106,8 +106,8 @@ mechanisms, you should make sure that it is JSON-compatible.  As long as it's
 a tree-structured graph of dictionaries, lists, tuples, numbers, strings, and
 date-times, you'll be fine.
 
-(HINT: To store numpy arrays, serialize them to a string, and consider storing
-them as attachments.)
+**HINT:** To store numpy arrays, serialize them to a string, and consider storing
+them as attachments.
 
 Writing the function above in dictionary-returning style, it
 would look like this:
@@ -187,7 +187,7 @@ Strings can also be attached globally to the entire trials object via trials.att
 which behaves like a string-to-string dictionary.
 
 
-**N.B.** Currently, the trial-specific attachments to a Trials object are tossed into the same global trials attachment dictionary, but that may change in the future and it is not true of MongoTrials.)
+**N.B.** Currently, the trial-specific attachments to a Trials object are tossed into the same global trials attachment dictionary, but that may change in the future and it is not true of MongoTrials.
 
 
 
