@@ -1,44 +1,74 @@
-# Defining a Search Domain
 
-Hyperopt's job is to find the best value of a scalar-valued, possibly-stochastic function over a set of possible arguments to that function. Many optimization packages will assume that these inputs are drawn from a vector space. Hyperopt is different, in that it encourages you to describe your search space in more detail. By providing more information about where your function is defined, and where you think the best values are, you allow algorithms in hyperopt to search more efficiently.
+Hyperopt's job is to find the best value of a scalar-valued, possibly-stochastic function over a set of possible arguments to that function.
+Whereas many optimization packages will assume that these inputs are drawn from a vector space,
+Hyperopt is different in that it encourages you to describe your search space in more detail.
+By providing more information about where your function is defined, and where you think the best values are, you allow algorithms in hyperopt to search more efficiently.
 
 The way to use hyperopt is to describe:
 
-* the function being minimized
+* the objective function to minimize
 * the space over which to search
+* the database in which to store all the point evaluations of the search
+* the search algorithm to use
 
-The tutorial will walk through how to write functions and search spaces.
+This (most basic) tutorial will walk through how to write functions and search spaces,
+using the default `Trials` database, and the dummy `random` search algorithm.
+
+Parallel search is possible when replacing the `Trials` database with
+a `MongoTrials` one;
+there is another wiki page on the subject of [using mongodb for parallel search](wiki/Parallelizing-Evaluations-During-Search-via-MongoDB).
+
+Choosing the search algorithm is basically as simple as passing `algo=hyperopt.tpe.suggest` instead of `algo=hyperopt.random.suggest`.
+The search algorithms are actually callable objects, and their constructors
+accept configuration arguments, but that's about all there is to say about the
+mechanics of choosing a search algorithm for `fmin`.
 
 ## Defining a function to minimize
 
-Hyperopt provides a few levels of increasing flexibility / complexity when it
-comes to specifying an objective function to minimize.  The questions to think about as a
-designer are
+Hyperopt provides a few levels of increasing flexibility / complexity when it comes to specifying an objective function to minimize.
+The questions to think about as a designer are
 * Do you want to save additional information beyond the function return value, such as other statistics and diagnostic information collected during the computation of the objective?
-* Do you want to use optimization algorithms that require more than the function
-  value?
-* Do you want to communicate between parallel processes? (e.g. other workers, or the
-  minimization algorithm)
+* Do you want to use optimization algorithms that require more than the function value?
+* Do you want to communicate between parallel processes? (e.g. other workers, or the minimization algorithm)
 
+The next few sections will look at various ways of implementing an objective
+function that minimizes a quadratic objective function over a single variable.
+In each section, we will be searching over a bounded range from -10 to +10,
+which we can describe with a *search space*:
+```
+space = hp.uniform('x', -10, 10)
+```
+
+Later in this document, we will see how to specify search spaces that are
+more complicated.
 
 ### Simple functions that return scalars
 
-The simplest case
-In some cases (like the one here, repeated from the Features page) you may
-feel you should be able to just find the optimal input to a Python function
-that returns a Python float.
-This kind of function is easy to write an intuitive.
+The simplest protocol for communication between hyperopt's optimization
+algorithms and your objective function, is that your objective function
+receives a valid point from the search space, and returns the floating-point
+*loss* (aka negative utility) associated with that point.
 
 
 ```python
    from hyperopt import fmin, tpe, hp
-   fmin(fn=lambda x, y: x ** 2 + y ** 2,
-        space=[
-            hp.uniform('a', -3, 3),
-            hp.normal('b', 1, 1)],
+   fmin(fn=lambda x: x ** 2,
+        space=hp.uniform('x', -10, 10),
         algo=tpe.suggest,
         max_evals=100)
 ```
+
+This protocol has the advantage of being extremely readable and quick to
+type.
+One disadvantage of this protocol is that you cannot attach extra information
+about each function evaluation.
+In more involved objective functions, you might compute some other statistics
+and diagnostics that you would like to save alongside the loss value for
+analysis.
+
+if your objective function is more
+involved, and computes some diagnostic information that you would like to save
+alongside the cost
 
 ### Functions that return dictionaries.
 
