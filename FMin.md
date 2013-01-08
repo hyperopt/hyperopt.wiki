@@ -1,28 +1,29 @@
 # Defining a Search Domain
 
-Hyperopt's main job is to find the best value of a scalar-valued stochastic function over a set of possible inputs to that function.
+Hyperopt's job is to find the best value of a scalar-valued, possibly-stochastic function over a set of possible arguments to that function. Many optimization packages will assume that these inputs are drawn from a vector space. Hyperopt is different, in that it encourages you to describe your search space in more detail. By providing more information about where your function is defined, and where you think the best values are, you allow algorithms in hyperopt to search more efficiently.
 
-The `hyperopt.fmin.Domain` class encapsulates
+The way to use hyperopt is to describe:
+
 * the function being minimized
 * the space over which to search
 
 The tutorial will walk through how to write functions and search spaces.
 
-
 ## Defining a function to minimize
 
 Hyperopt provides a few levels of increasing flexibility / complexity when it
-comes to specifying functions to minimize.  The questions to think about as a
+comes to specifying an objective function to minimize.  The questions to think about as a
 designer are
-* do you want to save additional information beyond the function return value?
-* do you want to use optimization algorithms that require more than the function
+* Do you want to save additional information beyond the function return value, such as other statistics and diagnostic information collected during the computation of the objective?
+* Do you want to use optimization algorithms that require more than the function
   value?
-* do you want to communicate with other processes? (e.g. other workers, or the
+* Do you want to communicate between parallel processes? (e.g. other workers, or the
   minimization algorithm)
 
 
 ### Simple functions that return scalars
 
+The simplest case
 In some cases (like the one here, repeated from the Features page) you may
 feel you should be able to just find the optimal input to a Python function
 that returns a Python float.
