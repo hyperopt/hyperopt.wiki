@@ -53,10 +53,11 @@ receives a valid point from the search space, and returns the floating-point
 
 ```python
    from hyperopt import fmin, tpe, hp
-   fmin(fn=lambda x: x ** 2,
+   best = fmin(fn=lambda x: x ** 2,
         space=hp.uniform('x', -10, 10),
         algo=tpe.suggest,
         max_evals=100)
+   print best
 ```
 
 This protocol has the advantage of being extremely readable and quick to
@@ -81,20 +82,24 @@ Still, there is lots of flexibility to store domain specific auxiliary results.
 When the objective function returns a dictionary, the fmin function looks for some special key-value pairs
 in the return value, which it passes along to the optimization algorithm.
 There are two mandatory key-value pairs:
-* 'status' - one of the keys from `hyperopt.STATUS_STRINGS`, such as 'ok' for
+* `status` - one of the keys from `hyperopt.STATUS_STRINGS`, such as 'ok' for
   successful completion, and 'fail' in cases where the function turned out to
   be undefined.
-* 'loss' - the float-valued function value that you are trying to minimize, if
+* `loss` - the float-valued function value that you are trying to minimize, if
   the status is 'ok' then this has to be present.
 
 The fmin function responds to some optional keys too:
 
-* 'attachments' -  a dictionary of key-value pairs whose keys are short
+* `attachments` -  a dictionary of key-value pairs whose keys are short
   strings (like filenames) and whose values are potentially long strings (like
   file contents) that should not be loaded from a database every time we
   access the record. (Also, MongoDB limits the length of normal key-value
   pairs so once your value is in the megabytes, you may *have* to make it an
   attachment.)
+* `loss_variance` - float - the uncertainty in a stochastic objective function
+* 'true_loss' - floating-point value -
+  When doing hyper-parameter optimization, if you store the generalization error of your model with this name, then you can sometimes get spiffier output from the built-in plotting routines.
+* `true_loss_variance` - float - the uncertainty in the generalization error
 
 Since dictionary is meant to go with a variety of back-end storage
 mechanisms, you should make sure that it is JSON-compatible.  As long as it's
@@ -104,22 +109,43 @@ date-times, you'll be fine.
 (HINT: To store numpy arrays, serialize them to a string, and consider storing
 them as attachments.)
 
-So for example, to write the function above in dictionary-returning style, it
+Writing the function above in dictionary-returning style, it
 would look like this:
 
 ```python
-   import hyperopt
-   from hyperopt import fmin, tpe, hp
+    import pickle
+    import time
+    from hyperopt import fmin, tpe, hp, STATUS_OK
 
-   def fn(x, y):
-       return {
-           'loss': x ** 2 + y ** 2,
-           'status': hyperopt.STATUS_OK,
-       }
+    def objective(x):
+        return {
+            'loss': x ** 2,
+            'status': STATUS_OK,
+            # -- store other results like this
+            'eval_time': time.time(),
+            'other_stuff': {'type': None, 'value': [0, 1, 2],
+            # -- attachments are handled differently
+            'attachments':
+                {'time_module': pickle.dumps(time)}
+            },
+        }
+    trials = Trials()
+    best = fmin(objective,
+        space=hp.uniform('x', -10, 10),
+        algo=tpe.suggest,
+        max_evals=100,
+        trials=trials)
 
-   fmin(fn, space=[hp.uniform('a', -3, 3), hp.normal('b', 1, 1)],
-        algo=tpe.suggest, max_evals=100)
+    print best
+    print trials.trials
 ```
+
+In this case the call to fmin proceeds as before, but by passing in a trials object directly,
+we can inspect all of the return values that were calculated during the experiment.
+
+XXX Trials
+
+XXX attachments
 
 
 
