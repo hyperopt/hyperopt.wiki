@@ -118,6 +118,28 @@ would look like this:
     from hyperopt import fmin, tpe, hp, STATUS_OK
 
     def objective(x):
+        return {'loss': x ** 2, 'status': STATUS_OK }
+
+    best = fmin(objective,
+        space=hp.uniform('x', -10, 10),
+        algo=tpe.suggest,
+        max_evals=100)
+
+    print best
+```
+
+### 1.3 The Trials Object
+
+To really see the purpose of returning a dictionary,
+let's modify the objective function to return some more things,
+and pass an explicit `trials` argument to `fmin`.
+
+```python
+    import pickle
+    import time
+    from hyperopt import fmin, tpe, hp, STATUS_OK
+
+    def objective(x):
         return {
             'loss': x ** 2,
             'status': STATUS_OK,
