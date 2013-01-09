@@ -256,7 +256,7 @@ Note that the intermediate expression results within the search space can be arb
 It is easy to add new types of non-stochastic expressions to a search space description, see below (Section 2.3) for how to do it.
 
 A fourth thing to note is that 'c1' and 'c2' are examples what we will call *conditional parameters*.
-Each of 'c1' and 'c2' only figures in the returned sample for some value of 'a'.
+Each of 'c1' and 'c2' only figures in the returned sample for a particular value of 'a'.
 If 'a' is 0, then 'c1' is used but not 'c2'.
 If 'a' is 1, then 'c2' is used but not 'c1'.
 Whenever it makes sense to do so, you should encode parameters as conditional ones this way,
