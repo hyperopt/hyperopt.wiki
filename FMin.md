@@ -237,23 +237,23 @@ The stochastic expressions currently recognized by hyperopt's optimization algor
    The elements of `options` can themselves be [nested] stochastic expressions.
    In this case, the stochastic choices that only appear in some of the options become *conditional* parameters.
 
-* `hp.randint(label, upper)` Returns a random integer in the range `[0, upper)`. The semantics of this
+* `hp.randint(label, upper)` Returns a random integer in the range [0, upper). The semantics of this
    distribution is that there is *no* more correlation in the loss function between nearby integer values,
    as compared with more distant integer values.  This is an appropriate distribution for describing random seeds for example.
    If the loss function is probably more correlated for nearby integer values, then you should probably use one of the "quantized" continuous distributions, such as either `quniform`, `qloguniform`, `qnormal` or `qlognormal`.
 
-* `hp.uniform(label, low, high)` Returns a value uniformly between `low` and `high`.
+* `hp.uniform(label, low, high)` Returns a value uniformly between `low` and `high`. When optimizing, this variable is constrained to a two-sided interval.
 
-* `hp.quniform(label, low, high, q)` Returns a value drawn according to XXX
+* `hp.quniform(label, low, high, q)` XXX
 
-* `hp.loguniform(label, low, high)` Returns XXX
+* `hp.loguniform(label, low, high)` Returns a value drawn according to exp(uniform(low, high)) so that the logarithm of the return value is uniformly distributed. When optimizing, this variable is constrained to the interval [exp(low), exp(high)].
 
 * `hp.qloguniform(label, low, high, q)`
 
-* `hp.normal(label, mu, sigma)`
+* `hp.normal(label, mu, sigma)` Returns a real value that's normally-distributed with mean mu and standard deviation sigma. When optimizing, this is an unconstrained variable.
 
-* `hp.qnormal(label, mu, sigma, q)`
+* `hp.qnormal(label, mu, sigma, q)` XXX
 
-* `hp.lognormal(label, mu, sigma)`
+* `hp.lognormal(label, mu, sigma)` Returns a value drawn according to exp(normal(mu, sigma)) so that the logarithm of the return value is normally distributed. When optimizing, this variable is constrained to be positive.
 
-* `hp.qlognormal(label, mu, sigma, q)`
+* `hp.qlognormal(label, mu, sigma, q)` XXX
