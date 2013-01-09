@@ -1,3 +1,6 @@
+This page is a tutorial on basic usage of `hyperopt.fmin()`.
+It covers how to write an objective function that fmin can optimize, and how to describe a search space that fmin can search.
+
 Hyperopt's job is to find the best value of a scalar-valued, possibly-stochastic function over a set of possible arguments to that function.
 Whereas many optimization packages will assume that these inputs are drawn from a vector space,
 Hyperopt is different in that it encourages you to describe your search space in more detail.
