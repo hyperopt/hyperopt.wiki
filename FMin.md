@@ -1,4 +1,3 @@
-
 Hyperopt's job is to find the best value of a scalar-valued, possibly-stochastic function over a set of possible arguments to that function.
 Whereas many optimization packages will assume that these inputs are drawn from a vector space,
 Hyperopt is different in that it encourages you to describe your search space in more detail.
@@ -226,16 +225,35 @@ WRITEME
 
 ### Optimizable nodes
 
-* choice
-* randint
+The search space consists of nested function expressions, including stochastic expressions.
+Sampling from this nested stochastic program defines the random search algorithm, and also
+defines the sample space which is also the search space.
+The hyperparameter optimization algorithms work by replacing normal "sampling" logic with
+adaptive exploration strategies.
 
-* uniform
-* quniform
-* loguniform
-* qloguniform
+The stochastic expressions currently recognized by hyperopt's optimization algorithms are:
 
-* normal
-* qnormal
-* lognormal
-* qlognormal
+* `hp.choice(label, options)` Returns one of the options, which should be a list or tuple.
+   The elements of `options` can themselves be [nested] stochastic expressions.
+   In this case, the stochastic choices that only appear in some of the options become *conditional* parameters.
 
+* `hp.randint(label, upper)` Returns a random integer in the range `[0, upper)`. The semantics of this
+   distribution is that there is *no* more correlation in the loss function between nearby integer values,
+   as compared with more distant integer values.  This is an appropriate distribution for describing random seeds for example.
+   If the loss function is probably more correlated for nearby integer values, then you should probably use one of the "quantized" continuous distributions, such as either `quniform`, `qloguniform`, `qnormal` or `qlognormal`.
+
+* `hp.uniform(label, low, high)` Returns a value uniformly between `low` and `high`.
+
+* `hp.quniform(label, low, high, q)` Returns a value drawn according to XXX
+
+* `hp.loguniform(label, low, high)` Returns XXX
+
+* `hp.qloguniform(label, low, high, q)`
+
+* `hp.normal(label, mu, sigma)`
+
+* `hp.qnormal(label, mu, sigma, q)`
+
+* `hp.lognormal(label, mu, sigma)`
+
+* `hp.qlognormal(label, mu, sigma, q)`
