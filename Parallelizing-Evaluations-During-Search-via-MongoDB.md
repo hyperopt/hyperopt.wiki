@@ -52,7 +52,7 @@ from hyperopt import fmin, tpe, hp
 from hyperopt.mongoexp import MongoTrials
 
 trials = MongoTrials('mongo://localhost:1234/foo_db/jobs', exp_key='exp1')
-best = fmin(math.sin, hp.uniform('x', -2, 2), trials=trials, algo=tpe.suggest)
+best = fmin(math.sin, hp.uniform('x', -2, 2), trials=trials, algo=tpe.suggest, max_evals=10)
 ```
 
 The first argument to MongoTrials tells it what mongod process to use, and which *database* (here 'foo_db') within that process to use.
@@ -85,4 +85,17 @@ After the `fmin` function has tried enough points it will return and the script 
 The `hyperopt-mongo-worker` script will then sit around for a few minutes waiting for more work to appear, and then terminate too.
 
 We set the poll interval explicitly in this case because the default timings are set up for jobs (search point evaluations) that take at least a minute or two to complete.
+
+
+### MongoTrials is a Persistent Object
+
+If you run the example above a second time,
+```python
+best = fmin(math.sin, hp.uniform('x', -2, 2), trials=trials, algo=tpe.suggest, max_evals=10)
+```
+you will see that it returns right away and nothing happens.
+That's because the database you are connected to already has enough trials in it; you already computed them when you ran the first experiment.
+If you want to do another search, you can change the database name or the `exp_key`.
+If you want to extend the search, then you can call fmin with a higher number for `max_evals`.
+Alternatively, you can launch other processes that create the MongoTrials specifically to analyze the results that are already in the database. Those other processes do not need to call fmin at all.
 
