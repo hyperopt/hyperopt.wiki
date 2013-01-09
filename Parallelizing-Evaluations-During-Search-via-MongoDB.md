@@ -5,9 +5,13 @@ but it does not support the asynchronous updates required to evaluate trials in 
 For parallel search, hyperopt includes a `MongoTrials` implementation that supports asynchronous updates.
 
 To run a parallelized search, you will need to do the following:
+
 1. [Install mongodb](Installation-Notes)
+
 2. Start a mongod process somewhere network-visible.
+
 2. Modify your call to `hyperopt.fmin` to use a MongoTrials backend connected to that mongod process.
+
 3. Start one or more `hyperopt-mongo-worker` processes that will also connect to the mongod process,
     and carry out the search while `fmin` blocks.
 
