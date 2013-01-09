@@ -237,7 +237,7 @@ import hyperopt.pyll.stochastic
 print hyperopt.pyll.stochastic.sample(space)
 ```
 
-This search space has 3 parameters:
+This search space described by `space` has 3 parameters:
 * 'a' - selects the case
 * 'c1' - a positive-valued parameter that is used in 'case 1'
 * 'c2' - a bounded real-valued parameter that is used in 'case 2'
