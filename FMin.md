@@ -326,15 +326,15 @@ space = hp.choice('classifier_type', [
         'C': hp.lognormal('svm_C', 0, 1),
         'kernel': hp.choice('svm_kernel', [
             {'ktype': 'linear'},
-            {'ktype': 'RBF', 'width': hp.lognormal('svm_rbf_width', 0, 1),
+            {'ktype': 'RBF', 'width': hp.lognormal('svm_rbf_width', 0, 1)},
             ]),
     },
     {
         'type': 'dtree',
         'criterion': hp.choice('dtree_criterion', ['gini', 'entropy']),
         'max_depth': hp.choice('dtree_max_depth',
-            [None, hp.qlognormal('dtree_max_depth_int', 3, 1)]),
-        'min_samples_split': hp.qlognormal('dtree_min_samples_split', 2, 1),
+            [None, hp.qlognormal('dtree_max_depth_int', 3, 1, 1)]),
+        'min_samples_split': hp.qlognormal('dtree_min_samples_split', 2, 1, 1),
     },
     ])
 ```
@@ -372,7 +372,11 @@ print space1  # -- this will print an pyll.Apply node
 print hyperopt.pyll.stochastic.sample(space1)
 ```
 
+
 ### 2.4 Adding New Kinds of Hyperparameter
 
-This is to be avoided if possible, because in order for all search algorithms to work on all spaces, the search algorithms must agree on the kinds of hyperparameter that describe the space.
+Adding new kinds of stochastic expressions for describing parameter search spaces should be avoided if possible.
+In order for all search algorithms to work on all spaces, the search algorithms must agree on the kinds of hyperparameter that describe the space.
+As the maintainer of the library, I am open to the possibility that some kinds of expressions should be added from time to time, but like I said, I would like to avoid it as much as possible.
+Adding new kinds of stochastic expressions is not one of the ways hyperopt is meant to be extensible.
 
