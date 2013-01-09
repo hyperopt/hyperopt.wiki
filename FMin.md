@@ -20,7 +20,7 @@ Section (2) is about describing search spaces.
 
 Parallel search is possible when replacing the `Trials` database with
 a `MongoTrials` one;
-there is another wiki page on the subject of [using mongodb for parallel search](wiki/Parallelizing-Evaluations-During-Search-via-MongoDB).
+there is another wiki page on the subject of [using mongodb for parallel search](Parallelizing-Evaluations-During-Search-via-MongoDB).
 
 Choosing the search algorithm is as simple as passing `algo=hyperopt.tpe.suggest` instead of `algo=hyperopt.random.suggest`.
 The search algorithms are actually callable objects, whose constructors
