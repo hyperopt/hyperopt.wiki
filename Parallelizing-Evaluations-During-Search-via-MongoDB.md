@@ -33,26 +33,26 @@ The rest of the tutorial is based on mongo running on **port 1234** of the **loc
 
 ### 2. Use MongoTrials
 
-Suppose, to keep things really simple, that you wanted to minimize the `numpy.sin` function with hyperopt.
+Suppose, to keep things really simple, that you wanted to minimize the `math.sin` function with hyperopt.
 To run things in-process (serially) you could type things out like this:
 
 ```python
-import numpy
+import math
 from hyperopt import fmin, tpe, hp, Trials
 
 trials = Trials()
-best = fmin(numpy.sin, hp.uniform('x', -2, 2), trials=trials, algo=tpe.suggest)
+best = fmin(math.sin, hp.uniform('x', -2, 2), trials=trials, algo=tpe.suggest)
 ```
 
 To use the mongo database for persistent storage of the experiment, use a `MongoTrials` object instead of `Trials` like this:
 
 ```python
-import numpy
+import math
 from hyperopt import fmin, tpe, hp
 from hyperopt.mongoexp import MongoTrials
 
 trials = MongoTrials('mongo://localhost:1234/foo_db/jobs', exp_key='exp1')
-best = fmin(numpy.sin, hp.uniform('x', -2, 2), trials=trials, algo=tpe.suggest)
+best = fmin(math.sin, hp.uniform('x', -2, 2), trials=trials, algo=tpe.suggest)
 ```
 
 The first argument to MongoTrials tells it what mongod process to use, and which *database* (here 'foo_db') within that process to use.
@@ -80,7 +80,7 @@ While the `fmin` call in the script above is blocked, open a new shell and type
 hyperopt-mongo-worker --mongo=localhost:1234/foo_db --poll-interval=0.1
 ```
 
-It will dequeue a work item from the mongodb, evaluate the `numpy.sin` function, store the results back to the database.
+It will dequeue a work item from the mongodb, evaluate the `math.sin` function, store the results back to the database.
 After the `fmin` function has tried enough points it will return and the script above will terminate.
 The `hyperopt-mongo-worker` script will then sit around for a few minutes waiting for more work to appear, and then terminate too.
 
