@@ -248,7 +248,7 @@ These labels are used to return parameter choices to the caller, and in various 
 A second thing to notice is that we used tuples in the middle of the graph (around each of 'case 1' and 'case 2').
 Lists, dictionaries, and tuples are all upgraded to "deterministic function expressions" so that they can be part of the search space stochastic program.
 
-A third thing to notice is the numeric expression `1 + hp.lognormal('c1', 0, 1)`, that is woven into the description of the search space.
+A third thing to notice is the numeric expression `1 + hp.lognormal('c1', 0, 1)`, that is embedded into the description of the search space.
 As far as the optimization algorithms are concerned, there is no difference between adding the 1 directly in the search space
 and adding the 1 within the logic of the objective function itself.
 As the designer, you can choose where to put this sort of processing to achieve the kind modularity you want.
