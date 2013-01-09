@@ -56,9 +56,10 @@ best = fmin(numpy.sin, hp.uniform('x', -2, 2), trials=trials, algo=tpe.suggest)
 ```
 
 The first argument to MongoTrials tells it what mongod process to use, and which *database* (here 'foo_db') within that process to use.
-( **N.B.** There is currently an implementation requirement that the database name be followed by '/jobs' )
 The second argument (`exp_key='exp_1'`) is useful for tagging a particular set of trials *within* a database.
 The exp_key argument is technically optional.
+
+**N.B.** There is currently an implementation requirement that the database name be followed by '/jobs'.
 
 Whether you always put your trials in separate databases or whether you use the exp_key mechanism to distinguish them is up to you.
 In favour of databases: they can be manipulated from the shell (they appear as distinct files) and they ensure greater independence/isolation of experiments.
