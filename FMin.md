@@ -227,14 +227,20 @@ space = hp.choice('a',
         ('case 2', hp.uniform('c2', -10, 10))
     ])
 ```
-The result of running this code fragment is a variable `space` that refers to a graph of expression identifiers and their arguments.  We have not provided a random seed for example, and that's fine because nothing has actually been sampled. The code for dealing with this sort of expression graph is in `hyperopt.pyll` and I will refer to these graphs as *pyll graphs* or *pyll programs*.
+The result of running this code fragment is a variable `space` that refers to a graph of expression identifiers and their arguments.
+Nothing has actually been sampled, it's just a graph describing *how* to sample a point.
+The code for dealing with this sort of expression graph is in `hyperopt.pyll` and I will refer to these graphs as *pyll graphs* or *pyll programs*.
+
+If you like, you can evaluate a sample space by sampling from it.
+```python
+    import hyperopt.pyll.stochastic
+    print hyperopt.pyll.stochastic.sample(space)
+```
 
 This search space has 3 parameters:
 * 'a' - selects the case
 * 'c1' - a positive-valued parameter that is used in 'case 1'
 * 'c2' - a bounded real-valued parameter that is used in 'case 2'
-
-Since 'c1' and 'c2' are each only used for some values of 'a', they are *conditional parameters*.
 
 One thing to notice here is that every optimizable stochastic expression has a *label* as the first argument.
 These labels are used to return parameter choices to the caller, and in various ways internally as well.
@@ -242,8 +248,20 @@ These labels are used to return parameter choices to the caller, and in various 
 A second thing to notice is that we used tuples in the middle of the graph (around each of 'case 1' and 'case 2').
 Lists, dictionaries, and tuples are all upgraded to "deterministic function expressions" so that they can be part of the search space stochastic program.
 
-A third thing to notice is the numeric expression `1 + hp.lognormal('c1', 0, 1)`.
-Many operators are overloaded by pyll expressions, if you need another one you can inspect the pyll source and add it pretty easily. To add more type of intermediate expression into the search space, see below (Section 2.2).
+A third thing to notice is the numeric expression `1 + hp.lognormal('c1', 0, 1)`, that is woven into the description of the search space.
+As far as the optimization algorithms are concerned, there is no difference between adding the 1 directly in the search space
+and adding the 1 within the logic of the objective function itself.
+As the designer, you can choose where to put this sort of processing to achieve the kind modularity you want.
+Note that the intermediate expression results within the search space can be arbitrary Python objects, even when optimizing in parallel using mongodb.
+It is easy to add new types of non-stochastic expressions to a search space description, see below (Section 2.3) for how to do it.
+
+A fourth thing to note is that 'c1' and 'c2' are examples what we will call *conditional parameters*.
+Each of 'c1' and 'c2' only figures in the returned sample for some value of 'a'.
+If 'a' is 0, then 'c1' is used but not 'c2'.
+If 'a' is 1, then 'c2' is used but not 'c1'.
+Whenever it makes sense to do so, you should encode parameters as conditional ones this way,
+rather than simply ignoring parameters in the objective function.
+If you expose the fact that 'c1' sometimes has no effect on the objective function (because it has no effect on the argument to the objective function) then search can be more efficient about credit assignment.
 
 
 ### 2.1 Parameter Expressions
@@ -292,13 +310,69 @@ The stochastic expressions currently recognized by hyperopt's optimization algor
     * Returns a value like round(exp(normal(mu, sigma)) / q) * q
     * Suitable for a discrete variable with respect to which the objective is smooth and gets smoother with the size of the variable, which is bounded from one side.
 
+### 2.2 A Search Space Example: scikit-learn
 
-### 2.2 Adding Non-Stochastic Expressions with pyll
+To see all these possibilities in action, let's look at how one might go about describing the space of hyperparameters of classification algorithms in scikit-learn.
+(I think that there's room for a library that actually does this, possibly even bundled with hyperopt itself in the future, but for now it's just an idea.)
+
+```python
+from hyperopt import hp
+space = hp.choice('classifier_type', [
+    {
+        'type': 'naive_bayes',
+    },
+    {
+        'type': 'svm',
+        'C': hp.lognormal('svm_C', 0, 1),
+        'kernel': hp.choice('svm_kernel', [
+            {'ktype': 'linear'},
+            {'ktype': 'RBF', 'width': hp.lognormal('svm_rbf_width', 0, 1),
+            ]),
+    },
+    {
+        'type': 'dtree',
+        'criterion': hp.choice('dtree_criterion', ['gini', 'entropy']),
+        'max_depth': hp.choice('dtree_max_depth',
+            [None, hp.qlognormal('dtree_max_depth_int', 3, 1)]),
+        'min_samples_split': hp.qlognormal('dtree_min_samples_split', 2, 1),
+    },
+    ])
+```
+
+
+### 2.3 Adding Non-Stochastic Expressions with pyll
 
 You can use such nodes as arguments to pyll functions (see pyll).
 File a github issue if you want to know more about this.
 
-### 2.3 Adding New Kinds of Hyperparameter
+In a nutshell, you just have to decorate a top-level (i.e. pickle-friendly) function so
+that it can be used via the `scope` object.
+
+```python
+    import hyperopt.pyll
+    from hyperopt.pyll import scope
+
+    @scope.define
+    def foo(a, b=0):
+         print 'runing foo', a, b
+         return a + b / 2
+
+    print foo(0)  # -- this will print 0, foo is called as usual.
+
+    # In describing search spaces you can use `foo` as you
+    # would in normal Python. These two calls will not actually call foo,
+    # they just record that foo should be called to evaluate the graph.
+
+    space1 = scope.foo(hp.uniform('a', 0, 10))
+    space2 = scope.foo(hp.uniform('a', 0, 10), hp.normal('b', 0, 1)
+
+    print space1  # -- this will print an pyll.Apply node
+
+    # -- this will draw a sample by running foo()
+    print hyperopt.pyll.stochastic.sample(space1)
+```
+
+### 2.4 Adding New Kinds of Hyperparameter
 
 This is to be avoided if possible, because in order for all search algorithms to work on all spaces, the search algorithms must agree on the kinds of hyperparameter that describe the space.
 
