@@ -212,24 +212,41 @@ Email me or file a github issue if you'd like some help getting up to speed with
 
 ## 2. Defining a Search Space
 
-WRITEME
-
-### Searching document spaces
-
-You can nest optimizable nodes within lists, dictionaries, tuples.
-
-You can use such nodes as arguments to pyll functions (see pyll).
-
-WRITEME
-
-
-### Optimizable nodes
-
-The search space consists of nested function expressions, including stochastic expressions.
-Sampling from this nested stochastic program defines the random search algorithm, and also
-defines the sample space which is also the search space.
+A search space consists of nested function expressions, including stochastic expressions.
+The stochastic expressions are the hyperparameters.
+Sampling from this nested stochastic program defines the random search algorithm.
 The hyperparameter optimization algorithms work by replacing normal "sampling" logic with
-adaptive exploration strategies.
+adaptive exploration strategies, which make no attempt to actually sample from the distributions specified in the search space.
+
+It's best to think of search spaces as stochastic argument-sampling programs. For example
+```python
+from hyperopt import hp
+space = hp.choice('a',
+    [
+        ('case 1', 1 + hp.lognormal('c1', 0, 1)),
+        ('case 2', hp.uniform('c2', -10, 10))
+    ])
+```
+The result of running this code fragment is a variable `space` that refers to a graph of expression identifiers and their arguments.  We have not provided a random seed for example, and that's fine because nothing has actually been sampled. The code for dealing with this sort of expression graph is in `hyperopt.pyll` and I will refer to these graphs as *pyll graphs* or *pyll programs*.
+
+This search space has 3 parameters:
+* 'a' - selects the case
+* 'c1' - a positive-valued parameter that is used in 'case 1'
+* 'c2' - a bounded real-valued parameter that is used in 'case 2'
+
+Since 'c1' and 'c2' are each only used for some values of 'a', they are *conditional parameters*.
+
+One thing to notice here is that every optimizable stochastic expression has a *label* as the first argument.
+These labels are used to return parameter choices to the caller, and in various ways internally as well.
+
+A second thing to notice is that we used tuples in the middle of the graph (around each of 'case 1' and 'case 2').
+Lists, dictionaries, and tuples are all upgraded to "deterministic function expressions" so that they can be part of the search space stochastic program.
+
+A third thing to notice is the numeric expression `1 + hp.lognormal('c1', 0, 1)`.
+Many operators are overloaded by pyll expressions, if you need another one you can inspect the pyll source and add it pretty easily. To add more type of intermediate expression into the search space, see below (Section 2.2).
+
+
+### 2.1 Parameter Expressions
 
 The stochastic expressions currently recognized by hyperopt's optimization algorithms are:
 
@@ -274,3 +291,14 @@ The stochastic expressions currently recognized by hyperopt's optimization algor
 * `hp.qlognormal(label, mu, sigma, q)`
     * Returns a value like round(exp(normal(mu, sigma)) / q) * q
     * Suitable for a discrete variable with respect to which the objective is smooth and gets smoother with the size of the variable, which is bounded from one side.
+
+
+### 2.2 Adding Non-Stochastic Expressions with pyll
+
+You can use such nodes as arguments to pyll functions (see pyll).
+File a github issue if you want to know more about this.
+
+### 2.3 Adding New Kinds of Hyperparameter
+
+This is to be avoided if possible, because in order for all search algorithms to work on all spaces, the search algorithms must agree on the kinds of hyperparameter that describe the space.
+
