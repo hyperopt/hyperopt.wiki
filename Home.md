@@ -6,5 +6,5 @@ Documentation:
 * [FMin](wiki/FMin) - basic tutorial on how to use hyperopt to minimize a function
 * [Parallelizing with MongoDB](wiki/Parallelizing-Evaluations-During-Search-via-MongoDB) - parallel search for long-running trial evaluations
 * [Interfacing with Other Languages](wiki/Interfacing-With-Other-Languages) - for optimizing objectives implemented in C, Matlab, etc.
-* [Related projects](wiki/RelatedWork) - supporting, related, and alternative projects
+* [Related projects](wiki/RelatedWork) - examples of hyperopt usage, related and alternative projects
 * [Citing hyperopt](wiki/Cite)  - how to cite in publications
