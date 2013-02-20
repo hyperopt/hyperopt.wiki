@@ -3,8 +3,11 @@ Links to software related to Hyperopt, and Bayesian Optimization in general.
 # Software using Hyperopt
 
 * [hyperopt-sklearn](https://github.com/jaberg/hyperopt-sklearn) - using hyperopt to optimize across [sklearn](http://scikit-learn.org) estimators (Work In Progress).
-* [hyperopt-convnet](https://github.com/jaberg/hyperopt-convnet) - using hyperopt to optimize convolutional architectures for image classification (Work In Progress - code from Bergstra, Yamins, and Cox in ICML2013).
-* [hyperopt-dbn](https://github.com/jaberg/hyperopt-dbn) - using hyperopt to optimize Deep Belief Networks (Coming Soon - code from Bergstra, Bardenet, Bengio, and Kegl in NIPS 2011).
+* [hyperopt-convnet](https://github.com/jaberg/hyperopt-convnet) - optimize convolutional architectures for image classification (Work In Progress)
+  * used in Bergstra, Yamins, and Cox in (ICML 2013).
+* [hyperopt-dbn](https://github.com/jaberg/hyperopt-dbn) - optimize Deep Belief Networks (Coming Soon)
+  * used in [Bergstra, Bardenet, Bengio, and Kegl (NIPS 2011)](http://www.eng.uwaterloo.ca/~jbergstr/files/pub/11_nips_hyperopt.pdf)
+  * used in [Bergstra and Bengio (JMLR 2012)](http://www.jmlr.org/papers/volume13/bergstra12a/bergstra12a.pdf)
 
 # Software for Bayesian Optimization
 
