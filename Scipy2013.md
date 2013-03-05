@@ -4,7 +4,7 @@
 Hyperopt: A Python library for optimizing the hyperparameters of machine learning algorithms
 
 # Author(s)
-James Bergstra and David D. Cox
+James Bergstra, Dan Yamins, and David D. Cox
 
 # Bio(s)
 
