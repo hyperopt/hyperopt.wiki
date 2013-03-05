@@ -1,4 +1,3 @@
-
 [SciPy2013 Abstract submission](http://conference.scipy.org/scipy2013/speaking_submission.php)
 
 # Abstract
@@ -11,7 +10,5 @@ There is a strong need for better hyperparameter optimization algorithms (HOAs) 
 
 2. Learning algorithm designers can deliver flexible fully-configurable implementations to non-experts (e.g. deep learning systems), so long as they also provide a corresponding HOA.
 
-Effective HOAs are available, based on Sequential Model-Based Optimization (aka Bayesian Optimization) techniques, but at a library level, there are few implementations
+Effective HOAs are available, based on Sequential Model-Based Optimization (aka Bayesian Optimization) techniques, but there are very few libraries (across all languages) that provide a suitable abstraction barrier.  That is why I implemented the [hyperopt](http://jaberg.github.com/hyperopt) library, which provides algorithms for hyperparameter optimization by defining a protocol for communication between (a) the description of a hyperparameter search space, (b) a hyperparameter evaluation function, and (c) a search algorithm.
 
-Despite researchers' best intentions, empirical machine learning results are notoriously difficult to reproduce.
-One of the biggest difficulties is the 
