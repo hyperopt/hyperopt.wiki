@@ -1,6 +1,8 @@
 [Hyperopt](http://jaberg.github.com/hyperopt/): Distributed asynchronous algorithm configuration / hyperparameter
 optimization ([home page](http://jaberg.github.com/hyperopt/), not this wiki home).
 
+Join [hyperopt-announce](https://groups.google.com/forum/#!forum/hyperopt-announce) for email notifications of releases and important updates (very low traffic).
+
 Documentation:
 * [Installation Notes](wiki/Installation-Notes) - mostly just for MongoDB so far
 * [FMin](wiki/FMin) - basic tutorial on how to use hyperopt to minimize a function
