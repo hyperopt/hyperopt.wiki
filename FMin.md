@@ -316,7 +316,7 @@ The stochastic expressions currently recognized by hyperopt's optimization algor
 ### 2.2 A Search Space Example: scikit-learn
 
 To see all these possibilities in action, let's look at how one might go about describing the space of hyperparameters of classification algorithms in scikit-learn.
-(I think that there's room for a library that actually does this, possibly even bundled with hyperopt itself in the future, but for now it's just an idea.)
+(This idea is being developed in [hyperopt-sklearn](https://github.com/hyperopt/hyperopt-sklearn))
 
 ```python
 from hyperopt import hp
@@ -384,4 +384,3 @@ Adding new kinds of stochastic expressions for describing parameter search space
 In order for all search algorithms to work on all spaces, the search algorithms must agree on the kinds of hyperparameter that describe the space.
 As the maintainer of the library, I am open to the possibility that some kinds of expressions should be added from time to time, but like I said, I would like to avoid it as much as possible.
 Adding new kinds of stochastic expressions is not one of the ways hyperopt is meant to be extensible.
-
