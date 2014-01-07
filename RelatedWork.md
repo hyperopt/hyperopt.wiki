@@ -9,9 +9,11 @@ Links to software related to Hyperopt, and Bayesian Optimization in general.
   * used in [Bergstra, Bardenet, Bengio, and Kegl (NIPS 2011)](http://www.eng.uwaterloo.ca/~jbergstr/files/pub/11_nips_hyperopt.pdf)
   * used in [Bergstra and Bengio (JMLR 2012)](http://www.jmlr.org/papers/volume13/bergstra12a/bergstra12a.pdf)
 
-# Software for Bayesian Optimization
+# Other Software for Bayesian Optimization
 
 * [SMAC](http://www.cs.ubc.ca/labs/beta/Projects/SMAC/#software) - Sequential Model-based Algorithm Configuration (based on regression trees).
 * [Spearmint](http://www.cs.toronto.edu/~jasper/software.html) - Gaussian-process SMBO in Python.
+* [BayesOpt](http://rmcantin.bitbucket.org/html/) - Bayesian optimization toolbox
+
 
 Should other software be listed here? File a github isue to add it.
