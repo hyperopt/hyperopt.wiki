@@ -368,7 +368,7 @@ print foo(0)
 # they just record that foo should be called to evaluate the graph.
 
 space1 = scope.foo(hp.uniform('a', 0, 10))
-space2 = scope.foo(hp.uniform('a', 0, 10), hp.normal('b', 0, 1)
+space2 = scope.foo(hp.uniform('a', 0, 10), hp.normal('b', 0, 1))
 
 # -- this will print an pyll.Apply node
 print space1
