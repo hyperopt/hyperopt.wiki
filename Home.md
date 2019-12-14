@@ -1,4 +1,7 @@
-[Hyperopt](http://jaberg.github.com/hyperopt/): Distributed asynchronous algorithm configuration / hyperparameter
+## This Wiki is deprecated, documentation moved to [https://hyperopt.github.io/hyperopt](https://hyperopt.github.io/hyperopt)
+
+
+[Hyperopt](https://hyperopt.github.io/hyperopt/): Distributed asynchronous algorithm configuration / hyperparameter
 optimization ([home page](http://jaberg.github.com/hyperopt/), not this wiki home).
 
 Join [hyperopt-announce](https://groups.google.com/forum/#!forum/hyperopt-announce) for email notifications of releases and important updates (very low traffic).
